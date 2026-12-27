@@ -1,37 +1,35 @@
 # Dipak Thorat
 
-**Data Engineer · Azure & AWS**  |  [LinkedIn](https://www.linkedin.com/in/dipak-thorat-12aug91/)
+**Data Engineer · Azure & AWS** &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/dipak-thorat-12aug91/)
 
-I build data pipelines in Python, SQL and PySpark. I test whether a pipeline can recover after a failed load, reconcile individual records and correct historical reports when source data arrives late.
+I build data pipelines with **Python, SQL and PySpark** for banking, retail and payroll. My projects focus on recovering failed loads, reconciling financial records and keeping reports accurate when corrections arrive late.
 
-**Start with the retail recovery demo.** Five sales survive a simulated failure. A retry brings the count to eight. Replaying the file leaves it at eight. [Run the demo](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py).
+> **How do you retry a failed load without counting sales twice?**<br>
+> In my [retail recovery walkthrough](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/PROJECT_FLOW.md), an interrupted load leaves five sales in the warehouse. A retry brings the count to eight. Replaying the same file keeps it at eight, with the total unchanged at **597.23**.
 
-## Azure
+## Azure projects
 
-| Project | What to look for | Evidence |
+| Project | Engineering decision | Explore |
 |---|---|---|
-| [Banking lakehouse](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse) | Apply a late customer segment change to the right transactions using effective dates. | [SCD Type 2](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/sql/customer_history.sql) · [![CI](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/actions/workflows/ci.yml) |
-| [Teradata to Synapse](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering) | Find offsetting errors that a grand total misses by comparing individual ledger entries. | [Reconciliation](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/src/reconcile.py) · [![CI](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/actions/workflows/ci.yml) |
-| [Retail migration](https://github.com/thoratdataengineer-gif/azure-retail-data-migration) | Roll back an interrupted load and retry without duplicating sales. | [Recovery](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py) · [![CI](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/actions/workflows/ci.yml) |
+| [Banking lakehouse](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse) | Use SCD Type 2 to assign each transaction to the customer segment in effect on its business date. | [Flow](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/sql/customer_history.sql) · [CI](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/actions/workflows/ci.yml) |
+| [Teradata to Synapse](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering) | Compare ledger entries by ID to catch two one-cent errors that cancel out in the total. | [Flow](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/src/reconcile.py) · [CI](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/actions/workflows/ci.yml) |
+| [Retail migration](https://github.com/thoratdataengineer-gif/azure-retail-data-migration) | Advance the load checkpoint only after sales counts and amounts reconcile. | [Flow](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py) · [CI](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/actions/workflows/ci.yml) |
 
-## AWS
+## AWS projects
 
-| Project | What to look for | Evidence |
+| Project | Engineering decision | Explore |
 |---|---|---|
-| [Databricks lakehouse](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse) | Correct a debit from 50,000 to 60,000 and refresh customer totals by currency. | [Delta merge](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/blob/main/lakehouse.py) · [![CI](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/actions/workflows/ci.yml) |
-| [Financial reporting](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation) | Handle duplicate S3 notifications and check account and customer keys before aggregation. | [Event handler](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/blob/main/events.py) · [![CI](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/actions/workflows/ci.yml) |
-| [Hadoop payroll](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll) | Reconcile monthly gross pay, deductions and net pay by department. | [Payroll SQL](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/blob/main/gold.sql) · [![CI](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/actions/workflows/ci.yml) |
+| [Databricks lakehouse](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse) | Merge a corrected INR debit into Delta Lake and recalculate daily spending separately for each currency. | [Flow](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/blob/main/lakehouse.py) · [CI](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/actions/workflows/ci.yml) |
+| [Financial reporting](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation) | Use the S3 object version to distinguish a duplicate notification from a new file revision. | [Flow](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/blob/main/events.py) · [CI](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/actions/workflows/ci.yml) |
+| [Hadoop payroll](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll) | Key payslips by employee and month so a February payment preserves January payroll. | [Flow](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/blob/main/PROJECT_FLOW.md) · [Code](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/blob/main/gold.sql) · [CI](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/actions/workflows/ci.yml) |
 
-## Explore the evidence
+## Performance and reliability
 
-[Compare two SQL plans](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/tree/main/evidence) on 100,000 synthetic rows. The experiment checks the result before comparing timings and reports the cost of building the index.
+- **[SQL query plans](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/evidence/README.md)** · On 100,000 synthetic rows in SQLite, a covering index reduced the median lookup time from 2.90 ms to 0.024 ms. Building it took 81.65 ms. Both plans returned the same 12 groups.
+- **[Delta Lake integration test](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/integration/test_delta.py)** · Follow a late customer correction and check that each transaction still appears exactly once.
+- **[Monitoring design](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/blob/main/infra/README.md)** · Review how the finance workflow would report failures to CloudWatch.
 
-[Inspect a failure alarm](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/tree/main/infra) or [trace a late customer correction](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/integration/test_delta.py). Each project links to its own GitHub Actions history.
+**Azure** · Data Factory, ADLS Gen2, Azure Databricks, Synapse Analytics<br>
+**AWS** · S3, Lambda, SQS, Step Functions, EMR, Databricks on AWS
 
-## Tools and testing
-
-- **Data engineering** · Python, SQL, PySpark, Delta Lake, Parquet, dimensional modeling and incremental loads
-- **Azure** · Data Factory, ADLS Gen2, Azure Databricks and Synapse Analytics
-- **AWS** · S3, Lambda, SQS, Step Functions, EMR and Databricks on AWS
-
-The examples use synthetic records. GitHub Actions runs local Python and SQLite tests, Spark checks and Azure project Delta integration tests. Cloud deployment and managed service configuration are documented separately and require environment validation.
+*These projects use synthetic data. The CI links show automated checks in GitHub Actions. The cloud architectures are documented designs awaiting validation in managed environments.*
