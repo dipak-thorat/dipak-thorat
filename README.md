@@ -1,30 +1,31 @@
 # Dipak Thorat
 
-**Azure Data Engineer** · [Connect on LinkedIn](https://www.linkedin.com/in/dipak-thorat-12aug91/)
+**Data Engineer · Azure & AWS**  |  [LinkedIn](https://www.linkedin.com/in/dipak-thorat-12aug91/)
 
-I work on data migration, ETL development and data validation across banking, finance and retail. My projects explore how to recover failed loads, reconcile transactions and keep historical reports accurate when data arrives late.
+I build data pipelines in Python, SQL and PySpark. My projects focus on two questions. Can a failed load be replayed safely? Can we prove the report still matches the source after a late correction?
 
-## Selected projects
+**Start with the retail recovery demo.** Five sales survive a simulated failure. A retry brings the count to eight. Replaying the file leaves it at eight. [Run the demo](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py).
 
-| Project | Engineering decision | Evidence |
+## Azure
+
+| Project | What to look for | Evidence |
 |---|---|---|
-| [Banking lakehouse](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse) | Use effective dates to assign a transaction to the correct customer segment. | [SCD Type 2 SQL](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/sql/customer_history.sql) · [9 tests](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/examples/test-results.txt) |
-| [Teradata to Azure Synapse](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering) | Compare individual transactions to catch errors that cancel out in the total. | [Ledger comparison](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/src/reconcile.py) · [13 tests](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/examples/test-results.txt) |
-| [Retail sales migration](https://github.com/thoratdataengineer-gif/azure-retail-data-migration) | Advance the watermark only after a successful load and retry without double counting. | [Recovery drill](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py) · [12 tests](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/examples/test-results.txt) |
+| [Banking lakehouse](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse) | Apply a late customer segment change to the right transactions using effective dates. | [SCD Type 2](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/blob/main/sql/customer_history.sql) · [CI](https://github.com/thoratdataengineer-gif/azure-banking-data-lakehouse/actions/workflows/ci.yml) |
+| [Teradata to Synapse](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering) | Find offsetting errors that a grand total misses by comparing individual ledger entries. | [Reconciliation](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/blob/main/src/reconcile.py) · [CI](https://github.com/thoratdataengineer-gif/teradata-azure-data-engineering/actions/workflows/ci.yml) |
+| [Retail migration](https://github.com/thoratdataengineer-gif/azure-retail-data-migration) | Roll back an interrupted load and retry without duplicating sales. | [Recovery](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/blob/main/src/recovery.py) · [CI](https://github.com/thoratdataengineer-gif/azure-retail-data-migration/actions/workflows/ci.yml) |
 
-**Try the retail demo first.** A simulated failure leaves five sales in the warehouse. A retry brings the count to eight, and replaying the same file leaves it unchanged. [Run it locally](https://github.com/thoratdataengineer-gif/azure-retail-data-migration#run-locally) with Python 3.10 or later.
+## AWS
 
-Each project uses synthetic data. The Python and SQLite demos run locally and in GitHub Actions. The Azure pipelines, PySpark notebooks and deployment templates are reference implementations awaiting cloud validation.
+| Project | What to look for | Evidence |
+|---|---|---|
+| [Databricks lakehouse](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse) | Correct a debit from 50,000 to 60,000 and refresh customer totals by currency. | [Delta merge](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/blob/main/lakehouse.py) · [CI](https://github.com/thoratdataengineer-gif/aws-databricks-lakehouse/actions/workflows/ci.yml) |
+| [Financial reporting](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation) | Handle duplicate S3 notifications and check account and customer keys before aggregation. | [Event handler](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/blob/main/events.py) · [CI](https://github.com/thoratdataengineer-gif/aws-finance-reconciliation/actions/workflows/ci.yml) |
+| [Hadoop payroll](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll) | Reconcile monthly gross pay, deductions and net pay by department. | [Payroll SQL](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/blob/main/gold.sql) · [CI](https://github.com/thoratdataengineer-gif/aws-hadoop-payroll/actions/workflows/ci.yml) |
 
-## Technical skills
+## Tools and testing
 
-| Area | Tools and methods |
-|---|---|
-| Data integration | Azure Data Factory, self-hosted integration runtime, JDBC, incremental loading |
-| Programming | Python, SQL, PySpark, Spark SQL |
-| Processing and storage | Azure Databricks, ADLS Gen2, Delta Lake, Parquet |
-| Architecture | Medallion architecture, lakehouse design, dimensional modeling |
-| Databases and warehousing | SQL Server, Teradata, Azure SQL, Azure Synapse Analytics |
-| Data quality | Source-to-target reconciliation, schema validation, deduplication, replay testing |
-| Security and governance | Azure Key Vault, managed identities, Unity Catalog |
-| Delivery | Git, GitHub Actions, Jenkins, ARM templates |
+- **Data engineering** · Python, SQL, PySpark, Delta Lake, Parquet, dimensional modeling and incremental loads
+- **Azure** · Data Factory, ADLS Gen2, Azure Databricks and Synapse Analytics
+- **AWS** · S3, Lambda, SQS, Step Functions, EMR and Databricks on AWS
+
+The examples use synthetic records. GitHub Actions runs local Python and SQLite tests, Spark checks and Azure project Delta integration tests. Cloud deployment and managed service configuration are documented separately and require environment validation.
